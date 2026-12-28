@@ -11,15 +11,18 @@ const profileRoutes = require("./routes/profileRoutes");
 const app = express();
 
 // Allowed frontend URLs
-const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(
-  Boolean,
-);
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://portify-portfolio2-bu4ja6lfe-aditi-276e.vercel.app",
+];
 
 // Middleware
 app.use(
   cors({
     origin: allowedOrigins,
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
